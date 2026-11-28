@@ -42,20 +42,28 @@
   --focus-soft: #e6f4f1;
   --marker: #d7263d;
   --marker-dark: #8f172a;
+  --header-height: 66px;
+  --visual-viewport-top: 0px;
+  --visual-viewport-left: 0px;
+  --visual-viewport-width: 100vw;
+  --visual-viewport-height: 100vh;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  height: 100vh;
+  height: 100%;
   width: 100vw;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
   background: var(--surface-soft);
   color: var(--text);
   font-family: var(--font-ui);
@@ -64,7 +72,10 @@ body {
 }
 
 .header {
-  flex: 0 0 auto;
+  position: fixed;
+  top: var(--visual-viewport-top);
+  left: var(--visual-viewport-left);
+  width: var(--visual-viewport-width);
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid rgba(17, 24, 39, 0.08);
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
@@ -73,7 +84,8 @@ body {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
   align-items: center;
   gap: 12px 20px;
-  padding: 12px 20px;
+  padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+  box-sizing: border-box;
 }
 
 .header h1 {
@@ -211,8 +223,11 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-  max-height: 320px;
+  max-height: min(320px, calc(var(--visual-viewport-height) - var(--header-height) - 12px));
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   z-index: 2000;
 }
 
@@ -275,10 +290,13 @@ body {
 }
 
 #map-container {
-  flex: 1;
-  position: relative;
-  width: 100%;
+  position: fixed;
+  top: calc(var(--visual-viewport-top) + var(--header-height));
+  left: var(--visual-viewport-left);
+  width: var(--visual-viewport-width);
+  height: max(0px, calc(var(--visual-viewport-height) - var(--header-height)));
   min-height: 0;
+  overflow: hidden;
 }
 
 #map {
@@ -296,6 +314,7 @@ body {
   max-width: min(430px, calc(100vw - 32px)) !important;
   box-sizing: border-box;
   z-index: 2000;
+  touch-action: pan-y;
 }
 
 .maplibregl-popup-content {
@@ -320,6 +339,9 @@ body {
   max-height: min(60vh, 620px);
   overflow-y: auto;
   padding-right: 16px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
@@ -441,8 +463,12 @@ body {
 
 .project-popup__summary {
   display: block;
+  min-height: 32px;
   cursor: pointer;
   list-style: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .project-popup__summary::-webkit-details-marker {
@@ -535,13 +561,17 @@ body {
 .project-popup__extended-summary {
   display: block;
   position: relative;
-  padding-right: 22px;
+  min-height: 32px;
+  padding: 8px 28px 8px 0;
   cursor: pointer;
   list-style: none;
   color: var(--text);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .project-popup__extended-summary::-webkit-details-marker {
@@ -576,11 +606,40 @@ body {
 }
 
 .project-popup__materials-summary {
+  display: block;
+  position: relative;
+  min-height: 32px;
+  padding: 8px 28px 8px 0;
   cursor: pointer;
+  list-style: none;
   color: var(--text);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.project-popup__materials-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-popup__materials-summary::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 13px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+}
+
+.project-popup__materials[open] > .project-popup__materials-summary::before {
+  transform: rotate(45deg);
 }
 
 .project-popup__material-list {
@@ -617,6 +676,10 @@ body {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --header-height: 116px;
+  }
+
   .maplibregl-popup {
     width: min(280px, calc(100vw - 64px));
     max-width: min(280px, calc(100vw - 64px)) !important;
@@ -688,6 +751,7 @@ body {
   .header {
     grid-template-columns: 1fr;
     padding: 12px;
+    padding-top: calc(12px + env(safe-area-inset-top));
   }
 
   .header h1 {
@@ -700,7 +764,11 @@ body {
     width: 100%;
   }
 
+  #search-input {
+    font-size: 16px;
+  }
+
   #search-results {
-    max-height: min(42vh, 300px);
+    max-height: min(42vh, calc(var(--visual-viewport-height) - var(--header-height) - 12px));
   }
 }

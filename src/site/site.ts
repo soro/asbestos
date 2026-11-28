@@ -1,4 +1,5 @@
-import maplibregl, { type LngLatLike, type PositionAnchor } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import type { LngLatLike, PositionAnchor } from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import { layers as protomapsLayers, namedFlavor } from "@protomaps/basemaps";
 import { BASEMAP_BOUNDS, BASEMAP_FILENAME } from "../basemap";
@@ -57,6 +58,26 @@ const pmtilesProtocol = new Protocol();
 let hasRegisteredPmtilesProtocol = false;
 let hasRegisteredRasterServiceWorker = false;
 let activePopup: maplibregl.Popup | null = null;
+
+type CssPixelPoint = {
+    x: number;
+    y: number;
+};
+
+type OverlayPinchGesture = {
+    startDistance: number;
+    startZoom: number;
+};
+
+type AsbestosMapDebug = {
+    getZoom: () => number | null;
+};
+
+declare global {
+    interface Window {
+        __asbestosMapDebug?: AsbestosMapDebug;
+    }
+}
 
 export async function getAllProjects(): Promise<NormalizedProject[]> {
     const compressedProjects = await getCompressedProjects();
@@ -503,6 +524,7 @@ function openProjectPopup(
         .setDOMContent(content)
         .addTo(map);
 
+    bindPopupInteractionGuards(map, popup, content);
     repositionPopupOnContentResize(map, popup, content);
 
     activePopup = popup;
@@ -732,6 +754,197 @@ function closeActivePopup(): boolean {
     return true;
 }
 
+function getTouchDistance(touches: TouchList): number {
+    if (touches.length < 2) {
+        return 0;
+    }
+
+    const first = touches[0];
+    const second = touches[1];
+    return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY);
+}
+
+function getTouchCenter(touches: TouchList): CssPixelPoint {
+    const first = touches[0];
+    const second = touches[1];
+    return {
+        x: (first.clientX + second.clientX) / 2,
+        y: (first.clientY + second.clientY) / 2,
+    };
+}
+
+function clamp(value: number, min: number, max: number): number {
+    return Math.max(min, Math.min(max, value));
+}
+
+function preventDefaultIfCancelable(event: Event): void {
+    if (event.cancelable) {
+        event.preventDefault();
+    }
+}
+
+function getMapLngLatForClientPoint(map: maplibregl.Map, point: CssPixelPoint): maplibregl.LngLat {
+    const rect = map.getContainer().getBoundingClientRect();
+    const x = clamp(point.x - rect.left, 0, rect.width);
+    const y = clamp(point.y - rect.top, 0, rect.height);
+
+    return map.unproject([x, y]);
+}
+
+function zoomMapAroundClientPoint(map: maplibregl.Map, zoom: number, point: CssPixelPoint): void {
+    map.zoomTo(clamp(zoom, map.getMinZoom(), map.getMaxZoom()), {
+        around: getMapLngLatForClientPoint(map, point),
+        duration: 0,
+    });
+}
+
+function getWheelPixelDelta(event: WheelEvent): number {
+    if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) {
+        return event.deltaY * window.innerHeight;
+    }
+
+    if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) {
+        return event.deltaY * 16;
+    }
+
+    return event.deltaY;
+}
+
+function bindMapPinchZoomThroughElement(
+    map: maplibregl.Map,
+    element: HTMLElement,
+    stopSingleTouchPropagation = false,
+): () => void {
+    let pinch: OverlayPinchGesture | null = null;
+
+    const beginPinch = (event: TouchEvent): void => {
+        const distance = getTouchDistance(event.touches);
+        if (distance <= 0) {
+            return;
+        }
+
+        pinch = {
+            startDistance: distance,
+            startZoom: map.getZoom(),
+        };
+    };
+
+    const onTouchStart = (event: TouchEvent): void => {
+        if (stopSingleTouchPropagation || event.touches.length >= 2) {
+            event.stopPropagation();
+        }
+
+        if (event.touches.length < 2) {
+            return;
+        }
+
+        preventDefaultIfCancelable(event);
+        beginPinch(event);
+    };
+
+    const onTouchMove = (event: TouchEvent): void => {
+        if (stopSingleTouchPropagation || event.touches.length >= 2) {
+            event.stopPropagation();
+        }
+
+        if (event.touches.length < 2) {
+            pinch = null;
+            return;
+        }
+
+        preventDefaultIfCancelable(event);
+
+        if (!pinch) {
+            beginPinch(event);
+        }
+
+        const distance = getTouchDistance(event.touches);
+        if (!pinch || distance <= 0 || pinch.startDistance <= 0) {
+            return;
+        }
+
+        zoomMapAroundClientPoint(
+            map,
+            pinch.startZoom + Math.log2(distance / pinch.startDistance),
+            getTouchCenter(event.touches),
+        );
+    };
+
+    const onTouchEnd = (event: TouchEvent): void => {
+        if (stopSingleTouchPropagation || pinch) {
+            event.stopPropagation();
+        }
+
+        if (event.touches.length >= 2) {
+            beginPinch(event);
+            return;
+        }
+
+        pinch = null;
+    };
+
+    const onWheel = (event: WheelEvent): void => {
+        event.stopPropagation();
+
+        if (!event.ctrlKey) {
+            return;
+        }
+
+        preventDefaultIfCancelable(event);
+        zoomMapAroundClientPoint(
+            map,
+            map.getZoom() - (getWheelPixelDelta(event) / 300),
+            { x: event.clientX, y: event.clientY },
+        );
+    };
+
+    element.addEventListener("touchstart", onTouchStart, { passive: false });
+    element.addEventListener("touchmove", onTouchMove, { passive: false });
+    element.addEventListener("touchend", onTouchEnd, { passive: false });
+    element.addEventListener("touchcancel", onTouchEnd, { passive: false });
+    element.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+        element.removeEventListener("touchstart", onTouchStart);
+        element.removeEventListener("touchmove", onTouchMove);
+        element.removeEventListener("touchend", onTouchEnd);
+        element.removeEventListener("touchcancel", onTouchEnd);
+        element.removeEventListener("wheel", onWheel);
+    };
+}
+
+function bindPopupInteractionGuards(map: maplibregl.Map, popup: maplibregl.Popup, content: HTMLElement): void {
+    const popupElement = popup.getElement() ?? content;
+    const stopPropagation = (event: Event): void => {
+        event.stopPropagation();
+    };
+    const guardedEvents = [
+        "pointerdown",
+        "pointermove",
+        "pointerup",
+        "pointercancel",
+        "mousedown",
+        "mouseup",
+        "click",
+        "dblclick",
+        "contextmenu",
+    ];
+
+    for (const eventName of guardedEvents) {
+        popupElement.addEventListener(eventName, stopPropagation);
+    }
+
+    const unbindPinchZoom = bindMapPinchZoomThroughElement(map, popupElement, true);
+
+    popup.on("close", () => {
+        for (const eventName of guardedEvents) {
+            popupElement.removeEventListener(eventName, stopPropagation);
+        }
+
+        unbindPinchZoom();
+    });
+}
+
 function renderSearchResults(
     container: HTMLElement,
     locations: MappedLocation[],
@@ -915,6 +1128,7 @@ export async function initMap(): Promise<void> {
     const searchClear = document.getElementById("search-clear") as HTMLButtonElement | null;
     const searchResults = document.getElementById("search-results");
     const searchContainer = document.querySelector(".search-container");
+    const header = document.querySelector(".header") as HTMLElement | null;
 
     let map: maplibregl.Map | null = null;
     let allProjects: MappedProject[] = [];
@@ -925,6 +1139,50 @@ export async function initMap(): Promise<void> {
     let isSwitchingBasemap = false;
     let activeSearchIndex = -1;
     let renderedSearchCount = 0;
+    let viewportLayoutFrame = 0;
+    let headerResizeObserver: ResizeObserver | null = null;
+    let unbindSearchOverlayGesture: (() => void) | null = null;
+
+    if (new URLSearchParams(window.location.search).has("e2e")) {
+        window.__asbestosMapDebug = {
+            getZoom: () => map?.getZoom() ?? null,
+        };
+    }
+
+    function syncViewportLayout(): void {
+        viewportLayoutFrame = 0;
+
+        const viewport = window.visualViewport;
+        const root = document.documentElement;
+        root.style.setProperty("--visual-viewport-top", `${viewport?.offsetTop ?? 0}px`);
+        root.style.setProperty("--visual-viewport-left", `${viewport?.offsetLeft ?? 0}px`);
+        root.style.setProperty("--visual-viewport-width", `${viewport?.width ?? window.innerWidth}px`);
+        root.style.setProperty("--visual-viewport-height", `${viewport?.height ?? window.innerHeight}px`);
+
+        if (header) {
+            root.style.setProperty("--header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+        }
+
+        map?.resize();
+    }
+
+    function scheduleViewportLayoutSync(): void {
+        if (viewportLayoutFrame) {
+            return;
+        }
+
+        viewportLayoutFrame = window.requestAnimationFrame(syncViewportLayout);
+    }
+
+    scheduleViewportLayoutSync();
+    window.addEventListener("resize", scheduleViewportLayoutSync);
+    window.visualViewport?.addEventListener("resize", scheduleViewportLayoutSync);
+    window.visualViewport?.addEventListener("scroll", scheduleViewportLayoutSync);
+
+    if (header && "ResizeObserver" in window) {
+        headerResizeObserver = new ResizeObserver(scheduleViewportLayoutSync);
+        headerResizeObserver.observe(header);
+    }
 
     function fitBoundsToLocations(locations: MappedLocation[]): void {
         if (!map) {
@@ -1084,6 +1342,8 @@ export async function initMap(): Promise<void> {
 
     async function renderMap(): Promise<void> {
         if (map) {
+            unbindSearchOverlayGesture?.();
+            unbindSearchOverlayGesture = null;
             map.remove();
             map = null;
         }
@@ -1098,6 +1358,11 @@ export async function initMap(): Promise<void> {
             center: [-74.0, 40.7],
             zoom: 10,
         });
+        scheduleViewportLayoutSync();
+
+        if (searchContainer instanceof HTMLElement) {
+            unbindSearchOverlayGesture = bindMapPinchZoomThroughElement(map, searchContainer);
+        }
 
         map.on("error", (event) => {
             if (isSwitchingBasemap || currentBasemapMode !== "pmtiles" || !isPmtilesSourceError(event)) {

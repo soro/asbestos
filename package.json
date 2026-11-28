@@ -5,13 +5,14 @@
   "main": "dist/app.js",
   "scripts": {
     "clean": "rimraf dist",
-    "copy-assets": "mkdir -p dist/css dist/fonts && cp src/static/*.css node_modules/maplibre-gl/dist/maplibre-gl.css dist/css/ && cp -R src/static/fonts/. dist/fonts/ && cp src/static/index.html src/static/sw.js src/static/new-york.pmtiles.gz src/static/favicon.svg output.json projects.json dist/",
+    "copy-assets": "mkdir -p dist/css dist/fonts dist/js && cp src/static/*.css node_modules/maplibre-gl/dist/maplibre-gl.css dist/css/ && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs dist/js/ && cp -R src/static/fonts/. dist/fonts/ && cp src/static/index.html src/static/sw.js src/static/new-york.pmtiles.gz src/static/favicon.svg output.json projects.json dist/",
     "prepare-project-payloads": "node scripts/prepare-project-payloads.mjs",
     "build:node": "tsc -p tsconfig.node.json",
-    "build:client": "esbuild src/site/site.ts --bundle --minify --outfile=dist/js/site.js --format=iife --target=es2020",
+    "build:client": "esbuild src/site/site.ts --bundle --minify --outfile=dist/js/site.js --format=esm --target=es2020",
     "build:static": "npm run clean && npm run build:client && npm run copy-assets && npm run prepare-project-payloads",
     "build:full": "npm run clean && npm run build:node && npm run build:client && npm run copy-assets && npm run prepare-project-payloads",
     "build": "npm run build:static",
+    "test:e2e": "playwright test",
     "refresh-basemap": "npm run build:node && node dist/update-basemap.js",
     "scrape": "node dist/scrape.js",
     "geocode": "node dist/geocode.js",
@@ -34,17 +35,17 @@
   "license": "MIT",
   "dependencies": {
     "@protomaps/basemaps": "^5.7.2",
-    "express": "^5.2.1",
-    "maplibre-gl": "^5.24.0",
-    "pino": "^10.3.1",
-    "playwright": "^1.60.0",
-    "pmtiles": "^4.4.1"
+    "express": "^5.3.0",
+    "maplibre-gl": "^6.20.0",
+    "pino": "^10.4.0",
+    "playwright": "^1.65.1",
+    "pmtiles": "^4.5.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "@types/node": "^25.9.1",
-    "esbuild": "^0.28.0",
-    "rimraf": "^6.1.3",
-    "typescript": "^6.0.3"
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "rimraf": "^6.1.4",
+    "typescript": "^7.0.2"
   }
 }

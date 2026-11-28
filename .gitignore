@@ -3,3 +3,5 @@ dist/
 debug_*
 raw_output.json
 .codex
+playwright-report/
+test-results/

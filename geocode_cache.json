@@ -31869,5 +31869,40 @@
     "lat": 40.777182860909,
     "lng": -73.967026554512,
     "provider": "nys"
+  },
+  "229 WEST 28TH STREET, NEW YORK, 10001, NY": {
+    "lat": 40.747977000003,
+    "lng": -73.994832000001,
+    "provider": "nys"
+  },
+  "11A-18B Adler Place, Bronx, 10475, NY": {
+    "lat": 40.872177000003,
+    "lng": -73.827571500001,
+    "provider": "nys"
+  },
+  "750 JENNING STREET, Bronx, 10459, NY": {
+    "lat": 40.831731000003,
+    "lng": -73.898136000001,
+    "provider": "nys"
+  },
+  "432 knickebocker Avenue, Brooklyn, 11237, NY": {
+    "lat": 40.699386000003,
+    "lng": -73.919583000001,
+    "provider": "nys"
+  },
+  "234 West 109th Street, New York, 10025, NY": {
+    "lat": 40.802985000003,
+    "lng": -73.966000500001,
+    "provider": "nys"
+  },
+  "11 East 44th Street, New York, 10017, NY": {
+    "lat": 40.754511000003,
+    "lng": -73.978974000001,
+    "provider": "nys"
+  },
+  "125 West 45th street, New York, 10036, NY": {
+    "lat": 40.757409000003,
+    "lng": -73.983942000001,
+    "provider": "nys"
   }
 }

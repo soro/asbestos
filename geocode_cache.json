@@ -31904,5 +31904,30 @@
     "lat": 40.757409000003,
     "lng": -73.983942000001,
     "provider": "nys"
+  },
+  "98 Joanne Court, Staten Island, 10312, NY": {
+    "lat": 40.524435894831,
+    "lng": -74.170570660309,
+    "provider": "nys"
+  },
+  "94 Joanne Court, Staten Island, 10312, NY": {
+    "lat": 40.524435894831,
+    "lng": -74.170570660309,
+    "provider": "nys"
+  },
+  "90 Joanne Court, Staten Island, 10312, NY": {
+    "lat": 40.524435894831,
+    "lng": -74.170570660309,
+    "provider": "nys"
+  },
+  "455 Huguento Avenue, Staten Island, 10312, NY": {
+    "lat": 40.544406000003,
+    "lng": -74.197503000001,
+    "provider": "nys"
+  },
+  "57 East 75th Street, New York, 10021, NY": {
+    "lat": 40.773366000003,
+    "lng": -73.962873000001,
+    "provider": "nys"
   }
 }

@@ -520,5 +520,23 @@
     ],
     "failedAt": "2026-06-19T01:54:58.267Z",
     "cacheVersion": 1
+  },
+  "144-80 Barkley Avenue, Queens, 11355, NY": {
+    "providers": [
+      "nys",
+      "census",
+      "nominatim"
+    ],
+    "failedAt": "2026-12-02T01:09:54.550Z",
+    "cacheVersion": 1
+  },
+  "1250 fith ave, New York, 10001, NY": {
+    "providers": [
+      "nys",
+      "census",
+      "nominatim"
+    ],
+    "failedAt": "2026-12-02T01:09:59.598Z",
+    "cacheVersion": 1
   }
 }

@@ -78,46 +78,6 @@
     ]
   },
   {
-    "id": "nys_dol:27186247",
-    "title": "ABATEMENT UNLIMITED, INC.",
-    "contractor": "ABATEMENT UNLIMITED, INC.",
-    "start": "2025-12-13",
-    "end": "2026-12-12",
-    "address": {
-      "street": "426 WEST 27TH DRIVE",
-      "city": "NEW YORK",
-      "state": "NY",
-      "zip": "10001"
-    },
-    "addressKey": "426 W 27 DR|NEW YORK|10001",
-    "coordinates": {
-      "lat": 40.749650252183,
-      "lng": -74.001153317583,
-      "source": "nys_dol"
-    },
-    "sources": [
-      {
-        "source": "nys_dol",
-        "sourceId": "27186247",
-        "caseReference": "27186247",
-        "contractor": "ABATEMENT UNLIMITED, INC.",
-        "start": "2025-12-13",
-        "end": "2026-12-12",
-        "address": {
-          "street": "426 WEST 27TH DRIVE",
-          "city": "NEW YORK",
-          "state": "NY",
-          "zip": "10001"
-        },
-        "coordinates": {
-          "lat": 40.749650252183,
-          "lng": -74.001153317583,
-          "source": "nys_dol"
-        }
-      }
-    ]
-  },
-  {
     "id": "nyc_dep_acp7:TRU0288SI25",
     "title": "A.S.A.R. International Corporation",
     "contractor": "A.S.A.R. International Corporation",
@@ -50172,6 +50132,48 @@
           }
         ],
         "rawRowCount": 3
+      }
+    ]
+  },
+  {
+    "id": "nys_dol:27226976",
+    "title": "INCINIA CONTRACTING INC",
+    "contractor": "INCINIA CONTRACTING INC",
+    "start": "2026-04-22",
+    "end": "2026-12-31",
+    "address": {
+      "street": "226 WEST 25TH STREET",
+      "city": "NEW YORK",
+      "state": "NY",
+      "zip": "10001"
+    },
+    "addressKey": "226 W 25 ST|NEW YORK|10001",
+    "coordinates": {
+      "lat": 40.745718000003,
+      "lng": -73.995763500001,
+      "source": "geocoder",
+      "provider": "nys"
+    },
+    "sources": [
+      {
+        "source": "nys_dol",
+        "sourceId": "27226976",
+        "caseReference": "27226976",
+        "contractor": "INCINIA CONTRACTING INC",
+        "start": "2026-04-22",
+        "end": "2026-12-31",
+        "address": {
+          "street": "226 WEST 25TH STREET",
+          "city": "NEW YORK",
+          "state": "NY",
+          "zip": "10001"
+        },
+        "coordinates": {
+          "lat": 40.745718000003,
+          "lng": -73.995763500001,
+          "source": "geocoder",
+          "provider": "nys"
+        }
       }
     ]
   },

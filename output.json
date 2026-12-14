@@ -46,17 +46,6 @@
     "geocodingProvider": "nys"
   },
   {
-    "contractor": "ABATEMENT UNLIMITED, INC.",
-    "start": "2025-12-13T00:00:00.000000000",
-    "end": "2026-12-12T00:00:00.000000000",
-    "street": "426 WEST 27TH DRIVE",
-    "city": "NEW YORK",
-    "zip": "10001",
-    "caseReference": "27186247",
-    "lat": 40.749650252183,
-    "lng": -74.001153317583
-  },
-  {
     "contractor": "BARROS CONSTRUCTION CORP.",
     "start": "2026-01-13T00:00:00.000000000",
     "end": "2027-01-12T00:00:00.000000000",
@@ -231,6 +220,18 @@
     "caseReference": "27220027",
     "lat": 40.747977000003,
     "lng": -73.994832000001,
+    "geocodingProvider": "nys"
+  },
+  {
+    "contractor": "INCINIA CONTRACTING INC",
+    "start": "2026-04-22T00:00:00.000000000",
+    "end": "2026-12-31T00:00:00.000000000",
+    "street": "226 WEST 25TH STREET",
+    "city": "NEW YORK",
+    "zip": "10001",
+    "caseReference": "27226976",
+    "lat": 40.745718000003,
+    "lng": -73.995763500001,
     "geocodingProvider": "nys"
   }
 ]

@@ -31929,5 +31929,10 @@
     "lat": 40.773366000003,
     "lng": -73.962873000001,
     "provider": "nys"
+  },
+  "88 MADISON STREET, AMITYVILLE, 00701, NY": {
+    "lat": 40.706046000003,
+    "lng": -73.418971500001,
+    "provider": "nys"
   }
 }

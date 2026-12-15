@@ -11,6 +11,18 @@
     "lng": -74.101678930104
   },
   {
+    "contractor": "GLV CONSULTING GROUP INC",
+    "start": "2026-12-28T00:00:00.000000000",
+    "end": "2026-12-30T00:00:00.000000000",
+    "street": "88 MADISON STREET",
+    "city": "AMITYVILLE",
+    "zip": "00701",
+    "caseReference": "27311183",
+    "lat": 40.706046000003,
+    "lng": -73.418971500001,
+    "geocodingProvider": "nys"
+  },
+  {
     "contractor": "KLG CONTRACTING INC.",
     "start": "2026-03-16T00:00:00.000000000",
     "end": "2027-03-01T00:00:00.000000000",
@@ -220,18 +232,6 @@
     "caseReference": "27220027",
     "lat": 40.747977000003,
     "lng": -73.994832000001,
-    "geocodingProvider": "nys"
-  },
-  {
-    "contractor": "INCINIA CONTRACTING INC",
-    "start": "2026-04-22T00:00:00.000000000",
-    "end": "2026-12-31T00:00:00.000000000",
-    "street": "226 WEST 25TH STREET",
-    "city": "NEW YORK",
-    "zip": "10001",
-    "caseReference": "27226976",
-    "lat": 40.745718000003,
-    "lng": -73.995763500001,
     "geocodingProvider": "nys"
   }
 ]

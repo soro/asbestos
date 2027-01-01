@@ -47501,6 +47501,48 @@
     ]
   },
   {
+    "id": "nys_dol:27226976",
+    "title": "INCINIA CONTRACTING INC",
+    "contractor": "INCINIA CONTRACTING INC",
+    "start": "2026-04-22",
+    "end": "2026-12-31",
+    "address": {
+      "street": "226 WEST 25TH STREET",
+      "city": "NEW YORK",
+      "state": "NY",
+      "zip": "10001"
+    },
+    "addressKey": "226 W 25 ST|NEW YORK|10001",
+    "coordinates": {
+      "lat": 40.745718000003,
+      "lng": -73.995763500001,
+      "source": "geocoder",
+      "provider": "nys"
+    },
+    "sources": [
+      {
+        "source": "nys_dol",
+        "sourceId": "27226976",
+        "caseReference": "27226976",
+        "contractor": "INCINIA CONTRACTING INC",
+        "start": "2026-04-22",
+        "end": "2026-12-31",
+        "address": {
+          "street": "226 WEST 25TH STREET",
+          "city": "NEW YORK",
+          "state": "NY",
+          "zip": "10001"
+        },
+        "coordinates": {
+          "lat": 40.745718000003,
+          "lng": -73.995763500001,
+          "source": "geocoder",
+          "provider": "nys"
+        }
+      }
+    ]
+  },
+  {
     "id": "nyc_dep_acp7:TRU1281BK26",
     "title": "Abbn Environmental Services LLC",
     "contractor": "Abbn Environmental Services LLC",
@@ -383598,48 +383640,6 @@
           }
         ],
         "rawRowCount": 5
-      }
-    ]
-  },
-  {
-    "id": "nys_dol:27311183",
-    "title": "GLV CONSULTING GROUP INC",
-    "contractor": "GLV CONSULTING GROUP INC",
-    "start": "2026-12-28",
-    "end": "2026-12-30",
-    "address": {
-      "street": "88 MADISON STREET",
-      "city": "AMITYVILLE",
-      "state": "NY",
-      "zip": "00701"
-    },
-    "addressKey": "88 MADISON ST|AMITYVILLE|00701",
-    "coordinates": {
-      "lat": 40.706046000003,
-      "lng": -73.418971500001,
-      "source": "geocoder",
-      "provider": "nys"
-    },
-    "sources": [
-      {
-        "source": "nys_dol",
-        "sourceId": "27311183",
-        "caseReference": "27311183",
-        "contractor": "GLV CONSULTING GROUP INC",
-        "start": "2026-12-28",
-        "end": "2026-12-30",
-        "address": {
-          "street": "88 MADISON STREET",
-          "city": "AMITYVILLE",
-          "state": "NY",
-          "zip": "00701"
-        },
-        "coordinates": {
-          "lat": 40.706046000003,
-          "lng": -73.418971500001,
-          "source": "geocoder",
-          "provider": "nys"
-        }
       }
     ]
   },
